@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento de Presença</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6.26.0/babel.min.js"></script>
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [participantes, setParticipantes] = useState([]);
+      const [nome, setNome] = useState("");
+      const [telefone, setTelefone] = useState("");
+      const [nascimento, setNascimento] = useState("");
+      const [celula, setCelula] = useState("");
+      const [senha, setSenha] = useState("");
+      const senhaCorreta = "1234";
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (senha !== senhaCorreta) {
+          alert("Senha do administrador incorreta!");
+          return;
+        }
+
+        if (participantes.some((p) => p.nome === nome)) {
+          alert("Este participante já está cadastrado.");
+          return;
+        }
+
+        setParticipantes([
+          ...participantes,
+          { nome, telefone, nascimento, celula, data: "", presenca: "", anotacoes: "" },
+        ]);
+
+        setNome("");
+        setTelefone("");
+        setNascimento("");
+        setCelula("");
+        setSenha("");
+      };
+
+      return (
+        <div style={{ margin: "20px" }}>
+          <h1>Gerenciamento de Presença</h1>
+          <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
+            <input
+              type="text"
+              placeholder="Nome"
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              required
+            />
+            <input
+              type="text"
+              placeholder="Telefone"
+              value={telefone}
+              onChange={(e) => setTelefone(e.target.value)}
+              required
+            />
+            <input
+              type="date"
+              placeholder="Data de Nascimento"
+              value={nascimento}
+              onChange={(e) => setNascimento(e.target.value)}
+              required
+            />
+            <select
+              value={celula}
+              onChange={(e) => setCelula(e.target.value)}
+              required
+            >
+              <option value="">Selecione a Célula</option>
+              <option value="Pedra Viva">Célula Pedra Viva</option>
+              <option value="Open House">Célula Open House</option>
+            </select>
+            <input
+              type="password"
+              placeholder="Senha do Admin"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              required
+            />
+            <button type="submit">Cadastrar</button>
+          </form>
+
+          <h2>Lista de Participantes</h2>
+          <ul>
+            {participantes.map((p, i) => (
+              <li key={i}>
+                {p.nome} - {p.telefone} - {p.nascimento} - {p.celula}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>
